@@ -24,7 +24,7 @@ set_jvm_property() {
 }
 
 set_jvm_property JVM_MEMORY "${JVM_MEMORY:-16G}"
-set_jvm_property JVM_AUTHLIB_INJECTOR_URL "${JVM_AUTHLIB_INJECTOR_URL:-}"
+set_jvm_property JVM_AUTHLIB_INJECTOR_URL "${JVM_AUTHLIB_INJECTOR_URL:-https://mcskin.daveny.cn}"
 
 set_game_property max-players "${GAME_MAX_PLAYERS:-8}"
 set_game_property online-mode "${GAME_ONLINE_MODE:-true}"

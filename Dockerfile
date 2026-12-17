@@ -1,43 +1,46 @@
 # =================
-# Download
-# =================
-FROM alpine:3 AS download
-
-RUN apk add --no-cache \
-    wget \
-    unzip
-WORKDIR /download
-RUN wget -qO ./DeceasedCraft-6.0.zip https://mediafilez.forgecdn.net/files/8448/977/DeceasedCraft_Server_Beta_5.10.17.zip \
-    && unzip ./DeceasedCraft-6.0.zip -d . \
-    && rm -f ./DeceasedCraft-6.0.zip
-
-# =================
 # Install
 # =================
-FROM eclipse-temurin:17-jre AS install
+FROM eclipse-temurin:21-jre AS install
 
-RUN mkdir -p /app && chown 1000:1000 /app
-
-COPY --from=download --chown=1000:1000 ["/download", "/app"]
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-RUN java -jar forge-1.20.1-47.4.0-installer.jar --installServer \
+RUN wget -qO ./DeceasedCraft-6.0.zip https://mediafilez.forgecdn.net/files/10354/753/DeceasedCraft_Server_Beta_5.11.22.zip \
+    && unzip ./DeceasedCraft-6.0.zip -d . \
+    && rm -f ./DeceasedCraft-6.0.zip
+
+RUN java -jar forge-1.20.1-47.4.10-installer.jar --installServer \
     && rm -f /app/mods/default-server-properties-*.jar
 
-COPY --chown=1000:1000 ["./patch/", "/app"]
+# =================
+# Modify
+# =================
+FROM python:3.15.3-slim-trixie AS modify
+
+WORKDIR /app
+
+COPY --from=install ["/app", "/app"]
+COPY ["./patch/", "/app"]
+COPY ./patch-no-lootr.py "/app"
+RUN python patch-no-lootr.py mods/DCTweaks_5.11.22.jar
 
 # ===================
 # Runtime
 # ===================
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:21-jre
 
 ENV TZ=Asia/Shanghai
 
 RUN mkdir -p /app && chown 1000:1000 /app
 
-COPY --from=install --chown=1000:1000 ["/app", "/app"]
+COPY --from=modify --chown=1000:1000 ["/app", "/app"]
 COPY --chown=1000:1000 ["./init.sh", "/usr/local/bin/init.sh"]
+
+RUN mkdir -p /app/world && chown 1000:1000 /app/world
 
 EXPOSE 25565/tcp 25575/tcp
 

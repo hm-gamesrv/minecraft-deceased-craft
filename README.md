@@ -6,8 +6,8 @@
 
 **可用版本：**
 
-| 版本 | 镜像 tag |
-| --- | --- |
+| 版本       | 镜像 tag |
+| ---------- | -------- |
 | 最新正式版 | `latest` |
 
 ## 最新正式版
@@ -16,27 +16,27 @@
 
 #### 端口
 
-| 端口号 | 协议 | 说明 |
-| --- | --- | --- |
-| 25565 | TCP | 游戏联机端口 |
-| 25575 | TCP | RCON 端口 |
+| 端口号 | 协议 | 说明         |
+| ------ | ---- | ------------ |
+| 25565  | TCP  | 游戏联机端口 |
+| 25575  | TCP  | RCON 端口    |
 
 #### 持久卷
 
-| 宿主路径 | 容器路径 | 说明 |
-| --- | --- | --- |
+| 宿主路径                           | 容器路径     | 说明         |
+| ---------------------------------- | ------------ | ------------ |
 | `./minecraft-deceased-craft-world` | `/app/world` | 游戏世界存档 |
 
 #### 环境变量
 
-| 变量名 | 必填 | 说明 |
-| --- | --- | --- |
-| `JVM_MEMORY` | 否 | JVM 堆内存大小（同时作用于 -Xms/-Xmx），如 4G、2500M |
-| `JVM_AUTHLIB_INJECTOR_URL` | 否 | 外置登录（authlib-injector）Yggdrasil API 地址，置空则跳过外置登录 |
-| `GAME_MAX_PLAYERS` | 否 | 服务器列表显示的玩家容量，达到上限后新玩家无法加入 |
-| `GAME_ONLINE_MODE` | 否 | 是否启用在线验证模式：true=开启，false=关闭 |
-| `GAME_ENABLE_RCON` | 否 | 是否启用 RCON |
-| `GAME_RCON_PASSWORD` | 否 | RCON 口令 |
+| 变量名                     | 必填 | 说明                                                               |
+| -------------------------- | ---- | ------------------------------------------------------------------ |
+| `JVM_MEMORY`               | 否   | JVM 堆内存大小（同时作用于 -Xms/-Xmx），如 4G、2500M               |
+| `JVM_AUTHLIB_INJECTOR_URL` | 否   | 外置登录（authlib-injector）Yggdrasil API 地址，置空则跳过外置登录 |
+| `GAME_MAX_PLAYERS`         | 否   | 服务器列表显示的玩家容量，达到上限后新玩家无法加入                 |
+| `GAME_ONLINE_MODE`         | 否   | 是否启用在线验证模式：true=开启，false=关闭                        |
+| `GAME_ENABLE_RCON`         | 否   | 是否启用 RCON                                                      |
+| `GAME_RCON_PASSWORD`       | 否   | RCON 口令                                                          |
 
 ### 构建与运行
 
@@ -81,4 +81,3 @@ podman run --rm -it \
     -v ./minecraft-deceased-craft-world:/app/world \
     "$IMAGE"
 ```
-

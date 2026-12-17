@@ -7,4 +7,6 @@
 -XX:G1HeapRegionSize=8M
 -XX:MaxTenuringThreshold=1
 
+-Dlog4j.configurationFile=log4j2.xml
+
 -javaagent:authlib-injector-1.2.8.jar={{ JVM_AUTHLIB_INJECTOR_URL }}
